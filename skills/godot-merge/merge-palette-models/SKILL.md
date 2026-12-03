@@ -17,7 +17,7 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 - **사용자가 Blender에서 색을 고치는 법**: UV 편집기에서 UV 맵 "UVMap"을 고르고 `palette.png`(Palette 재질의 이미지)를 띄운 뒤, 바꿀 면을 골라 UV를 원하는 셀 안으로 옮긴다(`S`→`0`으로 한 점에 모은 뒤 셀 중앙으로 `G`). 내보낼 때 셀 중앙으로 정돈된다. 역할을 바꾸려면 UV 맵 "Role"을 고르고 그 면 UV를 해당 u 칸으로 옮긴다
 
 ## 모델 원본(.blend) 루틴 — 모든 3D 모델에 필수
-- **새로 만든 모델은 반드시 편집용 원본을 함께 남긴다.** 어떤 경로(Codex 빌더, LP3D, 수작업)로 만들었든 게임 glb를 넣을 때 편집용 .blend를 같이 만들어 같은 커밋에 넣는다.
+- **새로 만든 모델은 반드시 편집용 원본을 함께 남긴다.** 어떤 경로(빌더 스크립트, LP3D, 수작업)로 만들었든 게임 glb를 넣을 때 편집용 .blend를 같이 만들어 같은 커밋에 넣는다.
   - 장식·건물·생물: `assets/decor/<kind>.glb` ↔ `art_src/decor/<kind>.blend`
   - 머지 블럭(아이템) 모델: `assets/models/<shape>.glb` ↔ `art_src/models/<shape>.blend`. 두 도구 모두 `-- --set=models <shape...>`로 쓴다
   - 원본은 정점을 용접하고, 사각형 위주로 정리한다(꺾이는 면은 합치지 않는다).
@@ -39,4 +39,4 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 - 머지 블럭 모델을 고쳤다면 UI 아이콘도 다시 굽는다: `$G --path . -s res://tools/icons/bake_item_icons.gd` → `--import`
 
 ## 기준 원본
-- **사용자가 수정한 .blend는 그 모델의 기준 원본이다.** 이후 그 kind를 Codex 빌더 스크립트(`tools/blender/decor/<kind>.py`)나 LP3D로 다시 생성해 덮어쓰지 않는다. 다시 만들어야 하면 먼저 사용자에게 묻는다.
+- **사용자가 수정한 .blend는 그 모델의 기준 원본이다.** 이후 그 kind를 빌더 스크립트(`tools/blender/decor/<kind>.py`)나 LP3D로 다시 생성해 덮어쓰지 않는다. 다시 만들어야 하면 먼저 사용자에게 묻는다.

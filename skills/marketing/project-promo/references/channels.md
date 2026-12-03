@@ -10,7 +10,7 @@
 | unity | OpenUPM 등록, Unity Discussions, r/Unity3D | r/gamedev(주간 홍보 스레드), X `#unity3d` `#gamedev` | Shorts(효과 데모), YouTube 설치·사용법 |
 | godot | Godot Asset Library, r/godot, Godot Forum | X `#GodotEngine` `#gamedev` | Shorts(효과 데모) |
 | ai-desktop | GeekNews(Show GN), 디스콰이엇, r/SideProject | Show HN, Product Hunt, LinkedIn, r/selfhosted(로컬 동작일 때), r/macapps(macOS 앱일 때) | Shorts·Reels(작업 전/후), YouTube 사용 시연 |
-| claude-tooling | r/ClaudeAI, MCP 레지스트리/디렉터리, awesome-claude-code·awesome-mcp-servers 계열 PR | GeekNews, X, LinkedIn | 짧은 터미널 데모 |
+| claude-tooling | r/ClaudeAI, MCP 레지스트리/디렉터리, awesome-claude-code(웹 이슈 양식만, 사람이 직접 제출)·awesome-mcp-servers 계열 | GeekNews, X, LinkedIn | 짧은 터미널 데모 |
 | game | itch.io 페이지 + 개발 일지, r/IndieGaming, r/indiegames | X `#screenshotsaturday` `#indiedev`, TIGSource 개발 일지, r/godot/r/Unity3D(엔진 커뮤니티) | TikTok·Shorts(게임플레이 15초) |
 
 **공통 "한 번 올리면 끝" 채널** (SNS 활동 없이도 효과 좋음): GitHub 저장소 Topics·About 정비, awesome-* 목록 PR, 각 엔진/툴 공식 등록소. 항상 1주차에 먼저 한다.
@@ -59,3 +59,8 @@
 | YouTube 롱폼 | 16:9, 3~10분 | 설치·사용법 튜토리얼. 문서·Pages에 임베드해 재사용 |
 
 같은 세로 영상 하나를 Shorts·TikTok·Reels에 모두 올린다. 다른 플랫폼 워터마크가 찍힌 파일은 쓰지 않는다(원본 재사용).
+
+## awesome 목록 메모 (2026-11 확인)
+- hesreallyhim/awesome-claude-code: 웹 이슈 양식으로만 받는다(PR·gh 제출 시 제한). 첫 커밋 후 14일+활동 또는 100★. 마지막 체크박스는 함정이라 비워 둔다.
+- tauri-apps/awesome-tauri: 2026-08 앱 목록을 삭제했다 — 앱은 등록 불가(플러그인·템플릿만).
+- cdleon/awesome-terminals: README PR, 플랫폼 섹션별 알파벳 순. AI 에이전트용 터미널도 받는다.
