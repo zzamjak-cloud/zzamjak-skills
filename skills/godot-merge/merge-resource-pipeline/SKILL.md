@@ -1,6 +1,6 @@
 ---
 name: merge-resource-pipeline
-description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·Zombie_Merge)에 필요한 리소스를 새로 만들 때 사용한다: 컨셉·2D 아이콘·일러스트(StyleStudio), 3D 장식·건물·생물(Claude 빌더 스크립트 → Blender 빌드·은면 삭제), 랜드마크급 3D(LP3D 애드온), 머지 블럭 아이콘 굽기, 전설 초상 오려내기, 도감 축소본, UI 품질 리뷰(Muse Spark). 지시가 없어도 필요한 리소스는 이 경로로 만든다. 먼저 merge-asset-library에서 찾는다."
+description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·Zombie_Merge)에 필요한 리소스를 새로 만들 때 사용한다: 컨셉·2D 아이콘·일러스트(StyleStudio), 3D 장식·건물·생물(Claude 빌더 스크립트 → Blender 빌드·은면 삭제), 랜드마크급 3D(LP3D 애드온), 머지 블럭 아이콘 굽기, 전설 초상 오려내기, 도감 축소본. 지시가 없어도 필요한 리소스는 이 경로로 만든다. 먼저 merge-asset-library에서 찾는다."
 ---
 
 # 리소스 제작 파이프라인
@@ -17,7 +17,6 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 | 머지 블럭 UI 아이콘(외곽선 포함) | **Godot** 창 모드 굽기 | `$G --path . -s res://tools/icons/bake_item_icons.gd [-- --only=<chain>]` → `assets/ui/items/` 후 `--import`. 블럭 모델을 바꾸면 다시 굽는다 |
 | 흰 배경 이미지 오려내기(전설 초상 등) | **rembg BiRefNet**(무료, `pip install "rembg[cpu]"`) | 전설 초상: `python tools/icons/cut_legend_portraits.py [id...] --preview=<시트.png>` — 색 임계값 방식(QuickFolder `remove_white_bg`)은 흰 옷·깃발에 구멍을 내고 바닥 그림자를 남기므로 인물 컷아웃에는 쓰지 않는다 |
 | 도감 축소본(일러스트·전설 초상·생물 그림) | **Python(PIL)** | `python tools/icons/make_codex_thumbs.py` → `assets/ui/codex_thumbs/` 후 `--import`. 원본 그림을 바꾸거나 새로 넣으면 다시 실행한다(도감은 원본 대신 이 축소본을 읽는다) |
-| UI·화면 품질 리뷰 | **Muse Spark** | `muse exec --model muse-spark-1.3-contributor --workspace <abs> --prompt-file <md> --image <png>` — 읽기 전용이라고 명시한다 |
 
 경로·스크립트는 프로젝트마다 조금 다를 수 있으니 해당 프로젝트에 있는지 먼저 확인한다(위 예시는 Civilization_Merge 기준).
 
