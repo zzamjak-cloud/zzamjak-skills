@@ -10,14 +10,14 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
   - 팔레트: Blender 에셋 라이브러리의 고정 팔레트 `D:\Project_Work\Blender\Blender_Asset_Library\Textures\AssetLibrary_Palette_V2.png`와 같은 이미지다. 게임 사본은 `assets/ui/palette/palette.png`(256px, 셀 4×8px, 64열×32행 = 2048색), 셀 → 색 표는 `tools/palette/palette.json`, 라이브러리는 `tools/palette/palette_lib.py`
   - 셀 0 = 좌하단, 행은 아래에서 위로(Blender UV 방향). 팔레트는 **읽기 전용**이라 셀을 추가·변경하지 않는다. 없는 색은 가장 가까운 셀로 맞춘다. 원본 이미지가 바뀌면 `python tools/palette/palette_lib.py --sync`
   - 면의 **역할은 두 번째 UV 맵 "Role"**(glTF TEXCOORD_1, Godot UV2)의 u 칸(0~1을 8칸)으로 정한다: 0 일반 / 1 Primary(체인 주색 자리) / 2 Secondary / 3 Glow(발광) / 4 진영 색 자리 / 5 피부 / 6 머리(주민 색 변형 — `skin_col`·`hair_col`). Role UV가 없는 모델(애드온 모델)은 모두 일반이다
-  - 옛 팔레트(V1, 512px 64×64 행 구역 방식)는 `tools/palette/palette_v1.json`에 남아 있다. 옛 파일 이전: glb `weld_glb.py --from-v1`, .blend `tools/blender/migrate_blend_v2.py` (2026-10-12에 전부 옮김)
+  - 모든 모델은 V2 팔레트를 쓴다. 옛 팔레트(V1, 512px 64×64 행 구역 방식) 표는 `tools/palette/palette_v1.json`에 남아 있고, 외부에서 V1 파일이 들어오면 glb는 `weld_glb.py --from-v1`, .blend는 `tools/blender/migrate_blend_v2.py`로 옮긴다.
 - 게임: 팔레트 메시는 공용 머티리얼 **둘**만 쓴다 — 월드 모델(장식·건물·생물)은 `LowPoly.palette_mat()`(카툰 음영), 머지 블럭은 `LowPoly.palette_mat_crisp()`(가독성을 위한 각진 음영). `--toon_off`면 둘이 같은 재질 하나가 된다. 물체별 차이는 `instance uniform`(prim_col·sec_col·team_col·skin_col·hair_col·faded·smooth_shade·stone·stone_col·tint)으로만 준다 — 머티리얼 복제·덮어쓰기 금지. `DecorLib.restyle`/`team_tint`가 이 값을 넣는다
 - 보드 블럭은 `ItemBatch`가 같은 종류(메시+체인 색)끼리 MultiMesh로 그린다(외곽선 마스크 포함). ItemNode의 팔레트 부위 메시는 숨긴 자리표다. 끄기: `--no_batch`
 - 변환: glb는 `python3 tools/blender/weld_glb.py <glb...>`(모든 내보내기 경로가 자동 호출 — 재질별 단색 → 가장 가까운 셀 UV + 역할 UV(재질 이름 Primary*/Secondary*/Glow*, 진영 빨강 `d6383d`), 재질 하나로 합침), .blend 원본은 `Blender -b --python tools/blender/to_palette.py -- [--set=models] [kind...]`
 - **사용자가 Blender에서 색을 고치는 법**: UV 편집기에서 UV 맵 "UVMap"을 고르고 `palette.png`(Palette 재질의 이미지)를 띄운 뒤, 바꿀 면을 골라 UV를 원하는 셀 안으로 옮긴다(`S`→`0`으로 한 점에 모은 뒤 셀 중앙으로 `G`). 내보낼 때 셀 중앙으로 정돈된다. 역할을 바꾸려면 UV 맵 "Role"을 고르고 그 면 UV를 해당 u 칸으로 옮긴다
 
 ## 모델 원본(.blend) 루틴 — 모든 3D 모델에 필수
-- **새로 만든 모델은 반드시 편집용 원본을 함께 남긴다.** 어떤 경로(빌더 스크립트, LP3D, 수작업)로 만들었든 게임 glb를 넣을 때 편집용 .blend를 같이 만들어 같은 커밋에 넣는다.
+- **새로 만든 모델은 반드시 편집용 원본을 함께 남긴다.** 어떤 경로(빌더 스크립트, 수작업)로 만들었든 게임 glb를 넣을 때 편집용 .blend를 같이 만들어 같은 커밋에 넣는다.
   - 장식·건물·생물: `assets/decor/<kind>.glb` ↔ `art_src/decor/<kind>.blend`
   - 머지 블럭(아이템) 모델: `assets/models/<shape>.glb` ↔ `art_src/models/<shape>.blend`. 두 도구 모두 `-- --set=models <shape...>`로 쓴다
   - 원본은 정점을 용접하고, 사각형 위주로 정리한다(꺾이는 면은 합치지 않는다).
@@ -39,4 +39,4 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 - 머지 블럭 모델을 고쳤다면 UI 아이콘도 다시 굽는다: `$G --path . -s res://tools/icons/bake_item_icons.gd` → `--import`
 
 ## 기준 원본
-- **사용자가 수정한 .blend는 그 모델의 기준 원본이다.** 이후 그 kind를 빌더 스크립트(`tools/blender/decor/<kind>.py`)나 LP3D로 다시 생성해 덮어쓰지 않는다. 다시 만들어야 하면 먼저 사용자에게 묻는다.
+- **사용자가 수정한 .blend는 그 모델의 기준 원본이다.** 이후 그 kind를 빌더 스크립트(`tools/blender/decor/<kind>.py`)로 다시 생성해 덮어쓰지 않는다. 다시 만들어야 하면 먼저 사용자에게 묻는다.

@@ -1,6 +1,6 @@
 ---
 name: merge-resource-pipeline
-description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·Zombie_Merge)에 필요한 리소스를 새로 만들 때 사용한다: 컨셉·2D 아이콘·일러스트(StyleStudio), 3D 장식·건물·생물(Claude 빌더 스크립트 → Blender 빌드·은면 삭제), 랜드마크급 3D(LP3D 애드온), 머지 블럭 아이콘 굽기, 전설 초상 오려내기, 도감 축소본. 지시가 없어도 필요한 리소스는 이 경로로 만든다. 먼저 merge-asset-library에서 찾는다."
+description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·Zombie_Merge)에 필요한 리소스를 새로 만들 때 사용한다: 컨셉·2D 아이콘·일러스트(StyleStudio), 3D 장식·건물·생물(Claude 빌더 스크립트 → Blender 빌드·은면 삭제), 머지 블럭 아이콘 굽기, 전설 초상 오려내기, 도감 축소본. 지시가 없어도 필요한 리소스는 이 경로로 만든다. 먼저 merge-asset-library에서 찾는다."
 ---
 
 # 리소스 제작 파이프라인
@@ -12,7 +12,6 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 |---|---|---|
 | 컨셉·참조 이미지, 2D 아이콘, UI 그림, 일러스트 | **StyleStudio MCP** (`openai/gpt-image-2`) | `ss_generate_batch`로 만든다. 큰 작업은 `dry_run`으로 견적부터 확인한다 |
 | 3D 모델(장식·건물·생물·소품) | **Claude**(서브에이전트 또는 직접)가 Blender 빌더 스크립트를 쓰고, **Blender**로 직접 빌드 | 아래 3D 절차 |
-| 품질이 중요한 랜드마크급 3D(불가사의·구역 상징물 등) | **AI LowPoly ModelMaker 애드온**(`/Users/woody/dev/AI/3DModelMaker-Blender`, 브랜치 `feature/headless-game-export`)의 헤드리스 CLI | 아래 LP3D 절차 |
 | 모델 조각 아이콘·미리보기 렌더 | **Blender** 백그라운드 렌더 | 예: `tools/park_art/render_parts.py` |
 | 머지 블럭 UI 아이콘(외곽선 포함) | **Godot** 창 모드 굽기 | `$G --path . -s res://tools/icons/bake_item_icons.gd [-- --only=<chain>]` → `assets/ui/items/` 후 `--import`. 블럭 모델을 바꾸면 다시 굽는다 |
 | 흰 배경 이미지 오려내기(전설 초상 등) | **rembg BiRefNet**(무료, `pip install "rembg[cpu]"`) | 전설 초상: `python tools/icons/cut_legend_portraits.py [id...] --preview=<시트.png>` — 색 임계값 방식(QuickFolder `remove_white_bg`)은 흰 옷·깃발에 구멍을 내고 바닥 그림자를 남기므로 인물 컷아웃에는 쓰지 않는다 |
@@ -29,7 +28,7 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 1. 빌더 스크립트 규약은 `tools/blender/build_decor.py` 머리 주석을 따른다.
    - 경로: `tools/blender/decor/<kind>.py`, 공용 라이브러리는 `lowpoly_lib.py`와 `_*_util.py`
    - `HEIGHT` 정규화 / 리깅 모델은 `RIGGED`와 부위 노드명(Body/Head/LegFL…) / `Spin*`·`Smoke*` 부품
-2. 빌더 작성: Claude(서브에이전트 또는 직접)가 `tools/blender/decor/<kind>.py`를 쓴다. Codex Astra는 쓰지 않는다(2026-11-26부터 사용 불가 — 사용자가 복구를 알리면 다시 검토).
+2. 빌더 작성: Claude(서브에이전트 또는 직접)가 `tools/blender/decor/<kind>.py`를 쓴다.
    - 사용량을 아끼려고 여러 모델을 한 에이전트에 묶어 맡기고, 백그라운드로 돌린 동안 코드 작업을 병행한다.
    - 에이전트에게 빌드→미리보기 렌더→컨셉과 비교→수정 루프를 직접 돌리게 한다(렌더 없이 고쳤다고 보고하지 않게).
    - 프롬프트에 파일 경로·HEIGHT·발판 크기·참조 이미지 경로를 구체적으로 적는다.
@@ -38,15 +37,6 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 4. 미리보기 PNG를 한 장의 시트로 모아 직접 보고 검수한다. 결함이 있으면 빌더 에이전트에 수정을 요청하거나 직접 고친다. 최종 확인은 게임 안 캡처로 한다.
 - 크기: 도시·장식 오브젝트는 SNG 규모로 작게 만든다(발판 ≈1칸, 높이 0.6~0.9). 랜드마크만 크게 둔다.
 - 색칠은 **팔레트 셀 방식**이다(`merge-palette-models`). 빌더는 재질별 단색으로 만들어도 되고, 내보낼 때 `weld_glb`가 팔레트로 바꾼다.
-
-## LP3D 애드온 (고품질 단품)
-- 실행: `cd /Users/woody/dev/AI/3DModelMaker-Blender && ./scripts/dev_run.sh --background --python scripts/lp3d_cli.py -- --prompt "<설명, 정면 -Y>" --ref <참조.png> --out <out.glb> --game --height <H> --footprint <F> --review 1 --preview <out.png>`
-  - 참조 이미지는 StyleStudio로 먼저 만든다
-  - 최종 glb는 `assets/decor/<kind>.glb`로 복사하고 `python3 tools/blender/weld_glb.py assets/decor/<kind>.glb`로 용접한 뒤 `--import`
-- `--game`이 LP3D 팔레트 색을 재질별 단색으로 바꾸고 원점·정면·크기를 맞춘다. 그다음 `weld_glb.py`가 V2 팔레트에서 가장 가까운 셀로 옮긴다.
-  - 팔레트 UV를 그대로 둔 glb(재질 `LP3D_Palette`·`Palette`)는 `weld_glb`가 셀을 그대로 쓴다 — 에셋 라이브러리의 V2 재질로 보던 색 그대로 게임에 나온다.
-- 한 개에 약 5분이 걸린다(멀티뷰 → Astra 생성 → 검토 1턴). 삼각형이 3~4천 개라 빌더 키트(600~1800)보다 무겁다. 그래서 수십 개 깔리는 소품·건물은 빌더 키트로, 하나뿐인 랜드마크는 LP3D로 만든다.
-- 떠 있는 부품 같은 생성 결함이 남을 수 있으니 미리보기를 반드시 직접 검수하고, 문제가 있으면 다시 생성한다.
 
 ## 보관
 - 컨셉·참조 이미지와 단계별 캡처는 `Plan/<버전>/concept/`, `Plan/<버전>/images/`에 남긴다. 임시 파일은 scratchpad에 둔다.

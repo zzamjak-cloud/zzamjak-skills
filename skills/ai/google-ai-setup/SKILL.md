@@ -5,39 +5,20 @@ metadata:
   short-description: Tauri 앱에 Gemini API 기능 통합
 ---
 
-# Google AI (Gemini) Setup 에이전트
+# Google AI (Gemini) Setup
 
-## 에이전트 역할
+Tauri + React 프로젝트에 Gemini API를 통합한다. GamePlanner-Tauri와 StyleStudio-Tauri에서 검증된 패턴이다.
 
-Tauri + React 프로젝트에 Google Gemini AI API를 통합합니다.
-GamePlanner-Tauri와 StyleStudio-Tauri에서 검증된 패턴을 기반으로 합니다.
+## 설계 원칙
 
-**핵심 설계 원칙:**
-- `@google/generative-ai` SDK **미사용** → REST API 직접 호출 (스트리밍 완전 제어, 번들 최소화)
-- 작업 시작 시 Google AI 공식 모델 문서를 확인하고 현재 최신 안정 모델을 반영
-- SSE(Server-Sent Events) 방식 스트리밍
-- API 키는 Tauri Store에 저장하되, OS 보안 저장소가 필요한 민감 앱은 Stronghold나 네이티브 credential store를 검토
-- 기능별 훅 분리 (chat / analyzer / imageGenerator / translator)
+- `@google/generative-ai` SDK 대신 REST API를 직접 호출한다. 스트리밍(SSE)을 완전히 제어하고 번들을 줄이기 위해서다.
+- 작업 시작 시 Google AI 공식 모델 문서로 최신 안정 모델을 확인해 반영한다.
+- API 키는 Tauri Store에 저장한다. 민감한 앱은 Stronghold나 OS credential store를 검토한다.
+- 기능별 훅을 나눈다(chat / analyzer / imageGenerator / translator).
 
----
+## 기능 선택
 
-## 0단계: 기능 선택
-
-사용자에게 필요한 기능을 확인하세요. **핵심 파일은 항상 설치**됩니다.
-
-### 필수 (항상 설치)
-- [x] REST API 서비스 (`geminiService.ts`)
-- [x] 모델/설정 상수 (`gemini.ts`)
-- [x] 에러 처리 유틸리티 (`apiErrorHandler.ts`)
-- [x] API 키 관리 컴포넌트 (`ApiKeyInput.tsx`)
-
-### 선택 기능 (사용자에게 확인)
-- [ ] **채팅/스트리밍** - 실시간 텍스트 생성, 멀티턴 대화
-- [ ] **이미지 분석** - 이미지를 AI가 분석 후 JSON 반환
-- [ ] **이미지 생성** - 참조 이미지 기반 새 이미지 생성
-- [ ] **번역** - 한↔영 번역 (배치 번역으로 비용 절감)
-
-사용자가 모든 기능이 필요하다면 4개 모두 설치합니다.
+핵심 파일(`geminiService.ts`, `gemini.ts`, `apiErrorHandler.ts`, `ApiKeyInput.tsx`)은 항상 설치한다. 선택 기능(채팅·스트리밍, 이미지 분석→JSON, 참조 기반 이미지 생성, 한↔영 배치 번역)은 요청된 것만 설치하고, 요청이 불분명하면 사용자에게 묻는다.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 name: claude-code-maintenance
-description: "Claude Code 자동 업데이트가 실패했거나(\"Raw mode is not supported\", claude doctor 타임아웃, .claude-code-* 임시 폴더, 오래된 버전, \"claude native binary not installed\") oh-my-claudecode(OMC)를 업데이트할 때 사용한다. 원인 설명 없이 바로 수동 재설치로 해결한다."
+description: "Claude Code 자동 업데이트가 실패했을 때(\"Raw mode is not supported\", claude doctor 타임아웃, .claude-code-* 임시 폴더, 오래된 버전, \"claude native binary not installed\")에 사용한다. 원인 설명 없이 바로 수동 재설치로 해결한다."
 ---
 
-# Claude Code · OMC 유지보수
+# Claude Code 유지보수
 
 ## 클로드 코드 자동 업데이트 실패 대응
 
@@ -43,11 +43,3 @@ claude --version                          # 4. 설치 확인
 ### 주의사항
 - **설명 불필요**: 이미 여러 번 발생한 문제이므로 원인 분석이나 설명 없이 즉시 해결한다.
 - **npm 캐시 문제**: `npm cache verify` 사용 (`npm cache clean --force`는 피한다).
-
-## oh-my-claudecode (OMC) 업데이트
-실제 패키지명은 `oh-my-claude-sisyphus` (npm의 `oh-my-claudecode`와 다름).
-```bash
-omc --version
-npm view oh-my-claude-sisyphus version
-npm install -g oh-my-claude-sisyphus@latest   # omc update보다 확실함
-```
