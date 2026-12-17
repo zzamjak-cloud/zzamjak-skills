@@ -27,6 +27,7 @@ scripts/
 | `ai` | `google-ai-setup` | Gemini API 기반 AI 기능 통합 |
 | `authentication` | `google-oauth-setup` | Google OAuth 2.0 PKCE 인증 구성 |
 | `blender` | `blender-addon-release-workflow` | Blender 애드온·Extension 개발 및 배포 |
+| `design` | `ui-ux-pro-max` | 웹·앱 UI/UX 디자인 지식 검색(스타일·팔레트·폰트·UX 가이드) — 외부 원본 `nextlevelbuilder/ui-ux-pro-max-skill`@b8120d2, tests 제외 |
 | `godot` | `godot-cat-addons` | CAT Godot 애드온(cat_core·cat_text_fx …) 설치·사용법, 애드온 추가 시 갱신 |
 | `godot-merge` | `merge-asset-library` | 머지 게임 공유 아트 라이브러리(모델·사운드·아이콘) 찾기·들이기·등록·sync |
 | `godot-merge` | `merge-resource-pipeline` | 머지 게임 리소스 제작(StyleStudio 2D, Claude 빌더 3D, 아이콘 굽기 등) |
