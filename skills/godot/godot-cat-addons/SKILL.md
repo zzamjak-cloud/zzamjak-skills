@@ -19,7 +19,7 @@ Unity CAT 패키지를 Godot으로 옮긴 GDScript 애드온 모음이다. 런�
 | `cat_text_fx` | 1.0.0 (cat_core ≥ 1.0.0) | Label 대체 텍스트 + 외곽선·그림자·글로우·곡선·글자 애니메이션·전광판·크기 제한 | `CatText`, `CatTextOutline`, `CatTextGlow`, `CatTextCurve`, `CatTextAnimation`, `CatMaskFlow`, `CatLayoutLimiter` | [references/cat_text_fx.md](references/cat_text_fx.md) |
 | `cat_ocean_flow` | 1.0.0 (cat_core ≥ 1.0.0) | 카툰 3D 바다·강·호수(접경 포말·깊이 색·셀 거품·난류·Gerstner 파도·하이라이트·UV 흐름·수평선 세트) | `CatOceanFlowSurface`, `CatOceanFlowRiver`, `CatOceanFlowBase`, `CatFlowChannel` | [references/cat_ocean_flow.md](references/cat_ocean_flow.md) |
 | `cat_uv_pattern_flow` | 1.1.0 (의존 없음) | 2D 무늬 텍스처 UV 스크롤·타일링·회전·왜곡·그라데이션 색·간격·카메라 연동, 스프라이트 시트 그리드(셀마다 무작위 프레임 교체 + 무한 스크롤), 무늬 모양 화면 전환 | `CatUVPatternFlow`, `CatUVSheetGridFlow`, `CatUVPatternTransition` | [references/cat_uv_pattern_flow.md](references/cat_uv_pattern_flow.md) |
-| `cat_path_follower` | 1.0.0 (의존 없음) | 2D·UI·3D 노드를 베지어 경로로 등속 이동(루프·이징·시간차 에이전트), 원·다각형·별 경로 생성, 실행 중 정점 편집, 스냅샷 모핑, 경로를 따라 흐르는 타일 띠(컨베이어 벨트·체인) | 2D: `CatPathFollower2D`, `CatPathRibbon2D`, `CatPathSnapshot2D` / 3D: `CatPathFollower3D`, `CatPathRibbon3D`, `CatPathSnapshot3D` | [references/cat_path_follower.md](references/cat_path_follower.md) |
+| `cat_path_follower` | 1.1.0 (의존 없음) | 2D·UI·3D 노드를 베지어 경로로 등속 이동(시간 또는 속도 기준, 루프·이징·에이전트 한 줄 배치·지점 통과 신호), 원·다각형·별 경로 생성, 실행 중 정점 편집, 스냅샷 모핑, 경로를 따라 흐르는 타일 띠(컨베이어 벨트·체인) | 2D: `CatPathFollower2D`, `CatPathRibbon2D`, `CatPathSnapshot2D` / 3D: `CatPathFollower3D`, `CatPathRibbon3D`, `CatPathSnapshot3D` | [references/cat_path_follower.md](references/cat_path_follower.md) |
 
 사용할 애드온의 references 파일만 읽는다.
 
@@ -35,7 +35,7 @@ Unity CAT 패키지를 Godot으로 옮긴 GDScript 애드온 모음이다. 런�
      "cat_text_fx": { "url": "https://github.com/zzamjak-cloud/Godot_Addon.git", "checkout": "cat_text_fx/v1.0.0", "subfolder": "addons/cat_text_fx" },
      "cat_ocean_flow": { "url": "https://github.com/zzamjak-cloud/Godot_Addon.git", "checkout": "cat_ocean_flow/v1.0.0", "subfolder": "addons/cat_ocean_flow" },
       "cat_uv_pattern_flow": { "url": "https://github.com/zzamjak-cloud/Godot_Addon.git", "checkout": "cat_uv_pattern_flow/v1.1.0", "subfolder": "addons/cat_uv_pattern_flow" },
-     "cat_path_follower": { "url": "https://github.com/zzamjak-cloud/Godot_Addon.git", "checkout": "cat_path_follower/v1.0.0", "subfolder": "addons/cat_path_follower" }
+     "cat_path_follower": { "url": "https://github.com/zzamjak-cloud/Godot_Addon.git", "checkout": "cat_path_follower/v1.1.0", "subfolder": "addons/cat_path_follower" }
      ```
    - 설치 후 `--import`를 한 번 실행해야 `class_name`이 등록된다.
 3. **사용**: references의 노드 구성·코드 예시대로 붙인다. 공개 API는 Unity 원본 메서드의 snake_case다(`Play()` → `play()`).

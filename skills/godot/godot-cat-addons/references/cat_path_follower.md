@@ -1,4 +1,4 @@
-# cat_path_follower — 기준 버전 1.0.0
+# cat_path_follower — 기준 버전 1.1.0
 
 의존 없음(`cat_core` 불필요). 설치: `addons/cat_path_follower` 복사 → `--import`. 인스펙터 경로 도구 버튼을 쓰려면 플러그인을 켠다(런타임에는 불필요).
 전체 설명·원본(Unity PathFollower)과의 차이: 원본 레포 `addons/cat_path_follower/README.md`. 예제 씬: `demo/cat_path_follower/`(`path_demo_2d.tscn`, `path_demo_3d.tscn`, `showcase/NN_*.tscn`).
@@ -34,14 +34,15 @@ path.add_agent(box)
 
 ## CatPathFollower2D
 
-속성: `is_loop`(false), `target`, `duration`(5.0초), `movement_curve`(`Curve`, null = 등속), `start_offset`(0~1), `follow_rotation`(false, 에이전트 포함), `loop_type`(`LoopType.NONE`/`RESTART`/`YOYO`, 기본 RESTART), `play_on_ready`(true), `snapshots`, `morphing_duration`(0.5초).
+속성: `is_loop`(false), `target`, `duration`(5.0초), `speed`(0 = duration 사용, 0보다 크면 px/s·m/s), `markers`(`Dictionary[StringName, float]`, 이름: 길이 비율 0~1), `movement_curve`(`Curve`, null = 등속), `start_offset`(0~1), `follow_rotation`(false, 에이전트 포함), `loop_type`(`LoopType.NONE`/`RESTART`/`YOYO`, 기본 RESTART), `play_on_ready`(true), `snapshots`, `morphing_duration`(0.5초).
 읽기 전용: `progress`, `is_playing`, `is_morphing`, `point_count`, `agent_count`, `current_snapshot_index`.
-신호: `completed`(NONE에서 끝 도달), `looped`(한 바퀴 또는 방향 전환), `path_changed`.
+신호: `completed`(NONE에서 끝 도달), `looped`(한 바퀴 또는 방향 전환), `path_changed`, `marker_reached(marker_name, node)`(target·에이전트가 `markers` 지점을 지날 때).
 
 | 분류 | 메서드 |
 |---|---|
-| 이동 | `play()`, `pause()`, `stop()`, `set_progress(t)`, `advance(dt)` |
-| 에이전트 | `add_agent(node)`(등록 시점부터, 다시 부르면 처음부터), `remove_agent(node)`, `clear_agents()`, `get_agent_progress(node)` |
+| 이동 | `play()`, `pause()`, `stop()`, `set_progress(t)`, `advance(dt)`, `get_lap_time()` |
+| 이벤트 지점 | `set_marker(name, 0~1)`, `remove_marker(name)` |
+| 에이전트 | `add_agent(node, start = 0)`(다시 부르면 다시 시작), `add_agents(nodes, spacing = 0)`(한 줄 배치, 첫 노드가 맨 앞, spacing은 거리, 0 = 고르게), `remove_agent(node)`, `clear_agents()`, `get_agent_progress(node)` |
 | 모양 | `set_circle(radius, segments = 4)`, `set_polygon(sides, radius, angle_degrees = 0, corner_roundness = 0)`, `set_star(points, outer, inner, angle_degrees = 0)` — 중심은 노드 원점, `is_loop`를 켠다 |
 | 도구 | `expand_path(px)`, `rotate_path(deg, indices = [])`, `scale_path(factor, indices = [])`, `relax_path()`, `relax_point(i)` |
 | 정점 | `add_point(전역)`, `insert_point(i, 전역)`, `set_point_position(i, 전역)`, `set_point_handles(i, in, out)`(상대), `remove_point(i)`, `clear_points()`, `set_points(curve)` |
@@ -51,7 +52,7 @@ path.add_agent(box)
 ## CatPathRibbon2D
 
 `texture`(가로 = 진행 방향, `AtlasTexture` 가능), `width`(px, 0 = 텍스처 높이), `tile_length`(px, 0 = 비율 유지), `flip_x`/`flip_y`, `sample_interval`(10px), `enable_scroll`(true), `invert_scroll`(false). 색은 `modulate`. 읽기 전용 `effective_tile_length`.
-스크롤은 **닫힌 경로에서만**, 부모 `duration`에 한 바퀴씩 진행 방향으로 흐른다. 그림 위쪽은 진행 방향의 왼쪽(모양 생성 경로에서는 바깥쪽).
+스크롤은 **닫힌 경로에서만**, 부모의 `duration` 또는 `speed`와 같은 속도로 진행 방향으로 흐른다. 그림 위쪽은 진행 방향의 왼쪽(모양 생성 경로에서는 바깥쪽).
 
 ## 3D 노드
 
@@ -77,6 +78,8 @@ path.use_model_front = true         # 모델 앞이 +Z일 때(기본은 -Z가 �
 - 모핑이 안 되고 바로 바뀐다 → 두 스냅샷의 정점 수가 다르다. `set_star(5, …)`는 정점 10개이므로 `set_circle(r, 10)`으로 맞춘다. 시작점도 다르면(원은 오른쪽, 별은 위) `rotate_path(-90)`으로 맞춘다.
 - 모핑 중에 정점을 편집하면 모핑이 취소된다.
 - 다른 노드의 경로를 가져올 때 `b.curve = a.curve`로 넣으면 곡선을 공유한다. `b.set_points(a.curve)`를 쓴다(씬 인스턴스끼리는 자동으로 분리된다).
+- 여러 노드를 간격을 두고 놓으려고 `advance()`를 반복하지 않는다. `add_agents()`를 쓴다. 자식이 모두 `CanvasItem`(3D는 `Node3D`)이면 `get_children()` 결과도 그대로 넘길 수 있다.
+- 열린 경로·`YOYO`에서 `spacing`을 주면 뒤쪽 노드는 출발점에 겹쳐서 기다린다.
 - `NONE`으로 끝난 뒤 다시 재생하려면 `stop()` 다음에 `play()`를 부른다.
 - `pause()`는 에이전트와 리본 스크롤을 멈추지 않는다. 리본은 `enable_scroll = false`로 멈춘다.
 - 2D의 닫힌 경로는 Path2D 편집기의 "곡선 닫기" 대신 `is_loop`를 켠다.
