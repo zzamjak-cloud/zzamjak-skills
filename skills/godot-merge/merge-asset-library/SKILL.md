@@ -7,7 +7,11 @@ description: "Godot 머지 게임 프로젝트(Civilization_Merge·Hotel_Merge·
 
 여러 프로젝트(Zombie_Merge·Civilization_Merge·Hotel_Merge …)가 함께 쓰는 모델(.blend·.glb)·사운드·UI 아이콘 원본 보관소(Google Drive, git 아님). 규칙은 라이브러리의 `AGENTS.md`·`README.md`.
 
-- 위치: `/Users/woody/Library/CloudStorage/GoogleDrive-zzamjak@gmail.com/My Drive/JP_RscAll/AssetLibrary` — 경로에 공백이 있어 따옴표로 감싼다: `AL="python3 \"<위 경로>/tools/artlib.py\""`
+- 위치: `~/Library/CloudStorage/GoogleDrive-zzamjak@gmail.com/<My Drive 또는 내 드라이브>/JP_RscAll/AssetLibrary` — 폴더 이름은 맥의 언어 설정에 따라 `My Drive` 또는 `내 드라이브`다 — 둘 다 찾아 있는 쪽을 쓴다. 한쪽이 없다고 라이브러리가 없는 것으로 치지 않는다. 경로에 공백이 있어 따옴표로 감싼다:
+  ```sh
+  for d in "My Drive" "내 드라이브"; do AL_DIR="$HOME/Library/CloudStorage/GoogleDrive-zzamjak@gmail.com/$d/JP_RscAll/AssetLibrary"; [ -d "$AL_DIR" ] && break; done
+  al() { python3 "$AL_DIR/tools/artlib.py" "$@"; }   # 아래의 $AL 자리에 al 을 쓴다
+  ```
 - 프로젝트 이름(`<proj>`)은 소문자 스네이크: `civilization_merge`, `hotel_merge`, `zombie_merge`
 - 카탈로그(자동 생성): `catalog/catalog.json` · `INDEX.md` · 카테고리별 `*.md` · 썸네일 시트 `catalog/sheets/*.png`(6×6, 칸 아래 id) · 사람용 `catalog/index.html`
 
