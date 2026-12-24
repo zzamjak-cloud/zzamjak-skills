@@ -1,4 +1,4 @@
-# cat_fx 0.2.0 — 2D 이펙트 프리셋·스프라이트 상태 효과
+# cat_fx 0.4.0 — 2D 이펙트 프리셋·스프라이트 상태 효과
 
 원본은 다른 애드온과 달리 **Godot_FX 레포**에 있다: `/Users/woody/dev/Godo_Project/Godot_FX` · `https://github.com/zzamjak-cloud/Godot_FX`
 
@@ -16,11 +16,13 @@ CatFX.spawn(self, &"hit_spark", pos, 0.5, 120.0)            # 크기 0.5배, 색
 var shield := CatFX.spawn(player, &"shield")                # 반복 이펙트
 shield.stop()                                               # 사그라든 뒤 사라진다
 
-CatFX.preload_presets([&"merge_burst", &"coin_burst"])      # 로딩 화면에서 미리 읽기
+await CatFX.warm_up(self, [&"merge_burst", &"coin_burst"])  # 로딩 화면: 첫 spawn 비용을 미리 치름
+CatFX.quality = CatFX.Quality.LOW                           # 저사양: 굴절 생략, 입자 절반
+CatFX.max_active = 40                                       # 동시 재생 상한(기본 0 = 제한 없음)
 ```
 
-- `CatFX.spawn(parent, preset, position, scale, hue_shift) -> CatFXEffect`, `CatFX.create(preset)`(트리에 붙이지 않음), `CatFX.get_preset_names()`
-- `CatFXEffect`: `play()`, `stop()`, 신호 `finished`, `speed_scale`, `hue_shift`, `looping`, `autoplay`, `free_on_finish`. `speed_scale`은 바꾼 뒤 `play()`를 다시 불러야 입자까지 적용된다.
+- `CatFX.spawn(parent, preset, position, scale, hue_shift) -> CatFXEffect`, `CatFX.create(preset)`(트리에 붙이지 않음), `CatFX.get_preset_names()`, `CatFX.preload_presets(names)`(파일만 읽음)
+- `CatFXEffect`: `play()`, `stop()`, `finish()`(바로 끝냄), 신호 `finished`, `speed_scale`, `hue_shift`, `looping`, `autoplay`, `free_on_finish`. `speed_scale`은 바꾼 뒤 `play()`를 다시 불러야 입자까지 적용된다.
 - `CatFXCatalog.get_label()`·`get_group()`·`get_usage()`·`get_anchor()`: 아래 표를 코드에서 읽는다.
 
 ## 스프라이트 상태 효과
@@ -63,6 +65,8 @@ fx.set_wobble(3.0)
 |---|---|---|---|---|
 | `explosion_fire` | 화염 폭발 | 폭탄·대형 폭발(화면 굴절 포함) | 가운데 |  |
 | `explosion_toon` | 만화 폭발 | 가벼운 카툰 폭발 | 가운데 |  |
+| `explosion_real` | 실사 폭발 | 사실적인 폭발(플립북, 화면 굴절 포함) | 가운데 |  |
+| `smoke_real` | 실사 연기 | 사실적인 연기(플립북, 색 변경 가능) | 가운데 |  |
 | `smoke_puff` | 연기 퐁 | 사라짐·작은 연기 | 가운데 |  |
 | `dust_land` | 착지 먼지 | 점프 착지 | 발밑 |  |
 
@@ -140,13 +144,15 @@ fx.set_wobble(3.0)
 | `petals` | 꽃잎 | 흩날리는 꽃잎 | 화면 가운데(1280x720) | 예 |
 | `leaves` | 낙엽 | 흩날리는 잎 | 화면 가운데(1280x720) | 예 |
 | `fireflies` | 반딧불 | 밤 배경의 빛 | 화면 가운데(1280x720) | 예 |
+| `fire_real` | 실사 불 | 사실적인 모닥불·화재(플립북) | 발밑 | 예 |
 | `chimney_smoke` | 굴뚝 연기 | 굴뚝·모닥불 연기 | 발밑 | 예 |
 
 ## 흔한 실수
 
+- 3D 게임에는 이 애드온 대신 `cat_fx_3d`([cat_fx_3d.md](cat_fx_3d.md))를 쓴다.
 - 원점이 「화면 가운데」인 것은 `CanvasLayer`에 넣고 화면 크기에 맞춰 `scale`을 정한다.
 - 원점이 「왼쪽 끝」인 것은 노드를 회전시켜 방향을 정한다. `run_dust`는 오른쪽으로 달릴 때 기준이므로 반대면 `scale.x`를 음수로 둔다.
 - 재생 중에 `scale`을 바꾸면 월드 좌표 입자(꼬리·날씨)는 따라오지 않는다. 크기는 `spawn`에서 정하거나 바꾼 뒤 `play()`를 부른다.
 - 반복 이펙트를 `stop()` 없이 두면 계속 남는다.
-- `hit_heavy`·`explosion_fire`는 화면을 복사해 굴절시킨다. 모바일에서 여러 개를 동시에 띄우지 않는다.
+- `hit_heavy`·`explosion_fire`·`explosion_real`은 화면을 복사해 굴절시킨다. 모바일에서 여러 개를 동시에 띄우지 않는다.
 - 색만 다른 이펙트가 필요하면 새로 만들지 말고 `hue_shift`를 쓴다(예: `splat` -110 피, 130 잉크).

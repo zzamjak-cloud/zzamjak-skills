@@ -1,6 +1,6 @@
 ---
 name: godot-cat-addons
-description: "Godot 4.7+ 게임 프로젝트에서 zzamjak의 CAT 애드온(cat_core·cat_text_fx·cat_ocean_flow·cat_uv_pattern_flow·cat_path_follower·cat_image_deform·cat_fx …)을 설치하거나 사용할 때 사용한다. 텍스트 연출(외곽선·그림자·글로우·곡선·글자별 등장/루프/퇴장 애니메이션·전광판 흐름·최대 크기 제한), 바다·강·호수 같은 카툰 물 표현(물가 포말·깊이 색·셀 거품·파도·하이라이트·수평선 바다), 흐르는 배경 무늬(패턴 텍스처 UV 스크롤·타일링·회전·물결 왜곡·그라데이션 색·카메라 패럴랙스, 스프라이트 시트 아이콘 그리드), 별·하트 같은 무늬 모양 화면·씬 전환, 2D·3D 베지어 경로 따라 이동(여러 노드 시간차 이동·원/별 경로·경로 모핑)과 컨베이어 벨트·체인 띠, 그림 한 장을 퍼펫 핀으로 변형하는 애니메이션(숨쉬기·꼬리·날갯짓·출렁임, 메시 변형), 2D 게임 이펙트·VFX(타격·폭발·마법·머지·코인·레벨업·버프·날씨 등 67종, 피격 번쩍임·디졸브·외곽선·빙결), 이징 함수(CatEase)가 필요하면 직접 구현하기 전에 먼저 본다. 프로젝트에 addons/cat_* 폴더가 있거나 Cat으로 시작하는 class_name(CatText, CatTextAnimation, CatOceanFlowSurface, CatUVPatternFlow, CatUVSheetGridFlow, CatUVPatternTransition, CatPathFollower2D/3D, CatPathRibbon2D/3D, CatSpriteDeformMesh, CatImageDeformMesh, CatDeformPin, CatFX, CatFXSprite, CatEase 등)을 다룰 때도 사용한다. 애드온 자체를 개발·수정하는 작업은 원본 레포의 CLAUDE.md를 따른다."
+description: "Godot 4.7+ 게임 프로젝트에서 zzamjak의 CAT 애드온(cat_core·cat_text_fx·cat_ocean_flow·cat_uv_pattern_flow·cat_path_follower·cat_image_deform·cat_fx·cat_fx_3d …)을 설치하거나 사용할 때 사용한다. 텍스트 연출(외곽선·그림자·글로우·곡선·글자별 등장/루프/퇴장 애니메이션·전광판 흐름·최대 크기 제한), 바다·강·호수 같은 카툰 물 표현(물가 포말·깊이 색·셀 거품·파도·하이라이트·수평선 바다), 흐르는 배경 무늬(패턴 텍스처 UV 스크롤·타일링·회전·물결 왜곡·그라데이션 색·카메라 패럴랙스, 스프라이트 시트 아이콘 그리드), 별·하트 같은 무늬 모양 화면·씬 전환, 2D·3D 베지어 경로 따라 이동(여러 노드 시간차 이동·원/별 경로·경로 모핑)과 컨베이어 벨트·체인 띠, 그림 한 장을 퍼펫 핀으로 변형하는 애니메이션(숨쉬기·꼬리·날갯짓·출렁임, 메시 변형), 2D 게임 이펙트·VFX(타격·폭발·마법·머지·코인·레벨업·버프·날씨 등 70종, 피격 번쩍임·디졸브·외곽선·빙결), 3D 게임 이펙트(타격·폭발·검기·회오리·보호막·머지·레벨업 등 23종), 이징 함수(CatEase)가 필요하면 직접 구현하기 전에 먼저 본다. 프로젝트에 addons/cat_* 폴더가 있거나 Cat으로 시작하는 class_name(CatText, CatTextAnimation, CatOceanFlowSurface, CatUVPatternFlow, CatUVSheetGridFlow, CatUVPatternTransition, CatPathFollower2D/3D, CatPathRibbon2D/3D, CatSpriteDeformMesh, CatImageDeformMesh, CatDeformPin, CatFX, CatFXSprite, CatFX3D, CatEase 등)을 다룰 때도 사용한다. 애드온 자체를 개발·수정하는 작업은 원본 레포의 CLAUDE.md를 따른다."
 ---
 
 # CAT Godot 애드온 사용
@@ -9,7 +9,7 @@ Unity CAT 패키지를 Godot으로 옮긴 GDScript 애드온 모음이다. 런�
 
 - 원본 레포(개발·데모): `/Users/woody/dev/Godo_Project/Godot_Addon` · GitHub `https://github.com/zzamjak-cloud/Godot_Addon`
 - 기능 소개 페이지(영상): `https://zzamjak-cloud.github.io/Godot_Addon/<addon_id>/`
-- `cat_fx`만 원본이 다르다: `/Users/woody/dev/Godo_Project/Godot_FX` · GitHub `https://github.com/zzamjak-cloud/Godot_FX`
+- `cat_fx`·`cat_fx_3d`만 원본이 다르다: `/Users/woody/dev/Godo_Project/Godot_FX` · GitHub `https://github.com/zzamjak-cloud/Godot_FX`
 - 데모 씬: 원본 레포 `demo/<addon_id>/` — 사용 예가 더 필요하면 여기를 읽는다.
 
 ## 애드온 목록
@@ -22,7 +22,8 @@ Unity CAT 패키지를 Godot으로 옮긴 GDScript 애드온 모음이다. 런�
 | `cat_uv_pattern_flow` | 1.1.0 (의존 없음) | 2D 무늬 텍스처 UV 스크롤·타일링·회전·왜곡·그라데이션 색·간격·카메라 연동, 스프라이트 시트 그리드(셀마다 무작위 프레임 교체 + 무한 스크롤), 무늬 모양 화면 전환 | `CatUVPatternFlow`, `CatUVSheetGridFlow`, `CatUVPatternTransition` | [references/cat_uv_pattern_flow.md](references/cat_uv_pattern_flow.md) |
 | `cat_path_follower` | 1.1.0 (의존 없음) | 2D·UI·3D 노드를 베지어 경로로 등속 이동(시간 또는 속도 기준, 루프·이징·에이전트 한 줄 배치·지점 통과 신호), 원·다각형·별 경로 생성, 실행 중 정점 편집, 스냅샷 모핑, 경로를 따라 흐르는 타일 띠(컨베이어 벨트·체인) | 2D: `CatPathFollower2D`, `CatPathRibbon2D`, `CatPathSnapshot2D` / 3D: `CatPathFollower3D`, `CatPathRibbon3D`, `CatPathSnapshot3D` | [references/cat_path_follower.md](references/cat_path_follower.md) |
 | `cat_image_deform` | 1.0.0 (의존 없음) | 그림 한 장에 핀을 꽂아 메시로 변형(2D·UI). 핀마다 모션 프리셋·스프링을 고르거나 `position`을 AnimationPlayer·Tween으로 움직여 idle·출렁임·당기기 연출 | `CatSpriteDeformMesh`, `CatImageDeformMesh`, `CatDeformPin`, `CatDeformMotionPreset` | [references/cat_image_deform.md](references/cat_image_deform.md) |
-| `cat_fx` | 0.2.0 (의존 없음, Godot_FX 레포) | 2D 이펙트 프리셋 67종(타격·폭발·마법·보상/UI·이동·상태·환경), 스프라이트 상태 효과(번쩍임·디졸브·외곽선·빙결 등) | `CatFX`, `CatFXEffect`, `CatFXSprite`, `CatFXCatalog` | [references/cat_fx.md](references/cat_fx.md) |
+| `cat_fx_3d` | 0.1.0 (의존 없음, Godot_FX 레포) | 3D 이펙트 프리셋 23종(타격·폭발·마법·보상·상태) | `CatFX3D`, `CatFXEffect3D`, `CatFXCatalog3D` | [references/cat_fx_3d.md](references/cat_fx_3d.md) |
+| `cat_fx` | 0.4.0 (의존 없음, Godot_FX 레포) | 2D 이펙트 프리셋 70종(타격·폭발·마법·보상/UI·이동·상태·환경), 스프라이트 상태 효과(번쩍임·디졸브·외곽선·빙결 등) | `CatFX`, `CatFXEffect`, `CatFXSprite`, `CatFXCatalog` | [references/cat_fx.md](references/cat_fx.md) |
 
 사용할 애드온의 references 파일만 읽는다.
 
